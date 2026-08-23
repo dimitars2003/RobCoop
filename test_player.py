@@ -5,6 +5,7 @@ import pygame
 
 import player
 from config import JUMP_STRENGTH, PLAYER_SPEED, SCREEN_HEIGHT
+from enemy import Enemy
 from game_platform import Platform
 from player import Player
 
@@ -15,6 +16,7 @@ class TestPlayer(unittest.TestCase):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         pygame.init()
         pygame.display.set_mode((1, 1))
+
         def _dummy_load_image(path, size=None):
             return pygame.Surface(size or (1, 1))
         player.load_image = _dummy_load_image
@@ -60,6 +62,30 @@ class TestPlayer(unittest.TestCase):
         player.shoot()
         self.assertEqual(len(player.projectiles), 1)
 
+    def test_fireball_destroys_enemy(self) -> None:
+        player = Player(10, 10, (255, 0, 0))
+        player.has_fireball_weapon = True
+        player.shoot()
+        enemy = Enemy(30, 10)
+        enemies = [enemy]
+        player.projectiles[0].rect = enemy.rect.copy()
+
+        player.update_projectiles([], enemies)
+
+        self.assertNotIn(enemy, enemies)
+        self.assertEqual([], player.projectiles)
+
+    def test_fireball_deactivates_on_platform(self) -> None:
+        player = Player(10, 10, (255, 0, 0))
+        player.has_fireball_weapon = True
+        player.shoot()
+        platform = Platform(30, 10, 20, 20)
+        player.projectiles[0].rect = platform.rect.copy()
+
+        player.update_projectiles([platform], [])
+
+        self.assertEqual([], player.projectiles)
+
     def test_fall_out_resets_position(self) -> None:
         player = Player(10, SCREEN_HEIGHT + 10, (255, 0, 0))
         player.vel_y = 10
@@ -70,5 +96,3 @@ class TestPlayer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-    

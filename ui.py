@@ -50,17 +50,18 @@ class Menu:
             text_rect = text.get_rect(center=(SCREEN_WIDTH // 2, 300 + i * 80))
             self.screen.blit(text, text_rect)
 
-
         instruction_font = pygame.font.Font(None, 24)
         instructions = [
-            "Player 1: WASD (W=Jump, A=Left, D=Right, S=Shoot Fireballs, E=Use Door)",
-            "Player 2: Arrow Keys (Up=Jump, Left=Left, Right=Right, Down=Shoot Fireballs, "
+            "Player 1: WASD (W=Jump, A=Left, D=Right, "
+            "S=Shoot Fireballs, E=Use Door)",
+            "Player 2: Arrow Keys (Up=Jump, Left=Left, Right=Right, "
+            "Down=Shoot Fireballs, "
             "Enter=Use Door)",
-            "Use arrow keys to navigate menu, ENTER to select"
-        ]
+            "Use arrow keys to navigate menu, ENTER to select"]
         for i, instruction in enumerate(instructions):
             text = instruction_font.render(instruction, True, (200, 200, 200))
             self.screen.blit(text, (50, 15 + i * 25))
+
 
 class HUD:
     def __init__(self) -> None:
@@ -70,7 +71,7 @@ class HUD:
     def draw(
         self,
         screen: pygame.Surface,
-        players: Sequence["Player"], # type: ignore
+        players: Sequence["Player"],  # type: ignore
         level_num: int,
         time: float,
         goal_prompt: bool = False,
@@ -80,10 +81,12 @@ class HUD:
         pygame.draw.rect(screen, (0, 0, 0, 180), hud_rect)
         pygame.draw.rect(screen, (255, 255, 255), hud_rect, 2)
 
-        level_text = self.font.render(f"Level: {level_num}", True, (255, 255, 255))
+        level_text = self.font.render(
+            f"Level: {level_num}", True, (255, 255, 255))
         screen.blit(level_text, (20, 20))
 
-        time_text = self.font.render(f"Time: {time:.1f}s", True, (255, 255, 255))
+        time_text = self.font.render(
+            f"Time: {time:.1f}s", True, (255, 255, 255))
         screen.blit(time_text, (200, 20))
 
         p1_text = self.small_font.render(
@@ -103,7 +106,8 @@ class HUD:
             p1_powers.append("Jump")
 
         if p1_powers:
-            powers_text = self.small_font.render(f"Powers: {', '.join(p1_powers)}", True, (255, 255, 0))
+            powers_text = self.small_font.render(
+                f"Powers: {', '.join(p1_powers)}", True, (255, 255, 0))
             screen.blit(powers_text, (400, 50))
 
         p2_text = self.small_font.render(
@@ -123,13 +127,15 @@ class HUD:
             p2_powers.append("Jump")
 
         if p2_powers:
-            powers_text = self.small_font.render(f"Powers: {', '.join(p2_powers)}", True, (255, 255, 0))
+            powers_text = self.small_font.render(
+                f"Powers: {', '.join(p2_powers)}", True, (255, 255, 0))
             screen.blit(powers_text, (400, 70))
 
         if goal_prompt:
             text = goal_prompt_text or "Press E or ENTER to use the door"
             prompt_text = self.small_font.render(text, True, (255, 255, 255))
             screen.blit(prompt_text, (SCREEN_WIDTH - 360, 20))
+
 
 class ScoreScreen:
     def __init__(self, screen: pygame.Surface) -> None:
@@ -151,17 +157,22 @@ class ScoreScreen:
         self.screen.blit(title, title_rect)
 
         if not scores:
-            no_scores = self.small_font.render("No scores yet. Play a game!", True, (200, 200, 200))
-            no_scores_rect = no_scores.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
+            no_scores = self.small_font.render(
+                "No scores yet. Play a game!", True, (200, 200, 200))
+            no_scores_rect = no_scores.get_rect(
+                center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
             self.screen.blit(no_scores, no_scores_rect)
         else:
             start_y = 120
             for i, score_line in enumerate(scores[:10]):
-                text = self.small_font.render(score_line, True, (255, 255, 255))
+                text = self.small_font.render(
+                    score_line, True, (255, 255, 255))
                 self.screen.blit(text, (50, start_y + i * 30))
 
-        instruction = self.small_font.render("Press ESC or ENTER to go back", True, (200, 200, 200))
-        instruction_rect = instruction.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 50))
+        instruction = self.small_font.render(
+            "Press ESC or ENTER to go back", True, (200, 200, 200))
+        instruction_rect = instruction.get_rect(
+            center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 50))
         self.screen.blit(instruction, instruction_rect)
 
 
@@ -173,7 +184,8 @@ class ShopScreen:
         self.small_font = pygame.font.Font(None, 24)
         self.selected = 0
 
-    def handle_event(self, event: pygame.event.Event, item_count: int) -> Optional[tuple[str, Optional[int]]]:
+    def handle_event(self, event: pygame.event.Event,
+                     item_count: int) -> Optional[tuple[str, Optional[int]]]:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP:
                 self.selected = (self.selected - 1) % (item_count + 1)
@@ -213,9 +225,19 @@ class ShopScreen:
             self.screen.blit(text, (80, start_y + i * 40))
 
         continue_y = start_y + len(items) * 40 + 20
-        cont_color = (255, 255, 0) if self.selected == len(items) else (255, 255, 255)
-        cont_text = self.font.render("Continue to next level", True, cont_color)
+        cont_color = (
+            255,
+            255,
+            0) if self.selected == len(items) else (
+            255,
+            255,
+            255)
+        cont_text = self.font.render(
+            "Continue to next level", True, cont_color)
         self.screen.blit(cont_text, (80, continue_y))
 
-        hint = self.small_font.render("UP/DOWN to select, ENTER to buy, ESC to continue", True, (200, 200, 200))
+        hint = self.small_font.render(
+            "UP/DOWN to select, ENTER to buy, ESC to continue",
+            True,
+            (200, 200, 200))
         self.screen.blit(hint, (50, SCREEN_HEIGHT - 40))

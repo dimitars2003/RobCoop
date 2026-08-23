@@ -8,8 +8,10 @@ import pygame
 from config import *
 from image_loader import load_image
 
+
 class Fireball:
-    def __init__(self, x: int, y: int, direction: int, owner_list: Optional[List["Fireball"]] = None) -> None:
+    def __init__(self, x: int, y: int, direction: int,
+                 owner_list: Optional[List["Fireball"]] = None) -> None:
         self.rect = pygame.Rect(x, y, 20, 20)
         self.direction = direction  # 1 за надясно, -1 за наляво
         self.speed = 8
@@ -21,7 +23,11 @@ class Fireball:
         if self.owner_list is not None and self in self.owner_list:
             self.owner_list.remove(self)
 
-    def update(self, platforms: Sequence["Platform"], enemies: List["Enemy"]) -> bool:# type: ignore
+    # type: ignore
+    def update(
+            self,
+            platforms: Sequence["Platform"],
+            enemies: List["Enemy"]) -> bool:
         if not self.active:
             return True
 
@@ -49,6 +55,7 @@ class Fireball:
             pygame.draw.circle(screen, (255, 100, 0), self.rect.center, 10)
             pygame.draw.circle(screen, (255, 200, 0), self.rect.center, 6)
 
+
 class Player:
     _p1_images: Optional[Dict[str, pygame.Surface]] = None
     _p2_images: Optional[Dict[str, pygame.Surface]] = None
@@ -61,7 +68,6 @@ class Player:
         self.on_ground = False
         self.on_player = False
 
-
         self.has_fireball_weapon = False
         self.has_shield = False
         self.speed_boost_active = False
@@ -72,14 +78,10 @@ class Player:
         self.coins = 0
         self.bonuses = 0
 
-
         self.projectiles = []
-
 
         self.fireball_cooldown = 0
         self.fireball_cooldown_max = FPS * 8
-
-
 
         self.jump_cooldown = 0
         self.last_horizontal = "right"
@@ -145,19 +147,26 @@ class Player:
 
     def jump(self) -> None:
         if self.on_ground and self.jump_cooldown == 0:
-            jump_strength = JUMP_STRENGTH * 1.2 if self.jump_boost_active else JUMP_STRENGTH
+            jump_strength = (
+                JUMP_STRENGTH * 1.2
+                if self.jump_boost_active else JUMP_STRENGTH)
             self.vel_y = jump_strength
             self.on_ground = False
             self.jump_cooldown = 10
 
     def shoot(self) -> None:
-        if self.has_fireball_weapon and len(self.projectiles) < 3 and self.fireball_cooldown == 0:
+        if self.has_fireball_weapon and len(
+                self.projectiles) < 3 and self.fireball_cooldown == 0:
             direction = 1 if self.vel_x >= 0 else -1
-            fireball = Fireball(self.rect.centerx, self.rect.centery, direction, owner_list=self.projectiles)
+            fireball = Fireball(
+                self.rect.centerx,
+                self.rect.centery,
+                direction,
+                owner_list=self.projectiles)
             self.projectiles.append(fireball)
             self.fireball_cooldown = self.fireball_cooldown_max
 
-    def update(self, platforms: Sequence["Platform"]) -> None:# type: ignore
+    def update(self, platforms: Sequence["Platform"]) -> None:  # type: ignore
         if self.fireball_cooldown > 0:
             self.fireball_cooldown -= 1
 
@@ -186,10 +195,8 @@ class Player:
                     self.rect.left = platform.rect.right
                 self.vel_x = 0
 
-
         self.rect.y += self.vel_y
         self.on_ground = False
-
 
         for platform in platforms:
             if self.rect.colliderect(platform.rect):
@@ -201,7 +208,6 @@ class Player:
                     self.rect.top = platform.rect.bottom
                     self.vel_y = 0
 
-
         if not self.on_ground:
             probe = self.rect.move(0, 1)
             for platform in platforms:
@@ -211,7 +217,6 @@ class Player:
                     break
 
         self.vel_x *= 0.8
-
 
         start_thresh = 0.6
         stop_thresh = 0.2
@@ -227,16 +232,18 @@ class Player:
         elif self.vel_x > start_thresh:
             self.last_horizontal = "right"
 
-
         self.rect.left = max(self.rect.left, 0)
         self.rect.right = min(self.rect.right, SCREEN_WIDTH)
-
 
         if self.rect.top > SCREEN_HEIGHT:
             self.rect.y = SCREEN_HEIGHT - 100
             self.vel_y = 0
 
-    def update_projectiles(self, platforms: Sequence["Platform"], enemies: List["Enemy"]) -> None:# type: ignore
+    # type: ignore
+    def update_projectiles(
+            self,
+            platforms: Sequence["Platform"],
+            enemies: List["Enemy"]) -> None:
 
         for projectile in self.projectiles[:]:
             projectile.update(platforms, enemies)
@@ -256,35 +263,40 @@ class Player:
             pygame.draw.rect(screen, self.color, self.rect)
 
         if self.has_shield:
-            shield_rect = pygame.Rect(self.rect.x - 5, self.rect.y - 5,
-                                     self.rect.width + 10, self.rect.height + 10)
+            shield_rect = pygame.Rect(
+                self.rect.x - 5,
+                self.rect.y - 5,
+                self.rect.width + 10,
+                self.rect.height + 10)
             pygame.draw.rect(screen, (0, 255, 255), shield_rect, 3)
 
             pulse = int(5 + 2 * math.sin(pygame.time.get_ticks() / 200))
             pygame.draw.rect(screen, (0, 200, 255), shield_rect, pulse)
 
-
         if self.speed_boost_active:
-            speed_indicator = pygame.Rect(self.rect.x, self.rect.top - 15, self.rect.width, 5)
+            speed_indicator = pygame.Rect(
+                self.rect.x, self.rect.top - 15, self.rect.width, 5)
             pygame.draw.rect(screen, (0, 255, 0), speed_indicator)
             timer_font = pygame.font.Font(None, 18)
             if self.speed_boost_timer < 0:
                 timer_text = timer_font.render("INF", True, (255, 255, 255))
             else:
                 remaining = max(0.0, self.speed_boost_timer / FPS)
-                timer_text = timer_font.render(f"{remaining:.1f}s", True, (255, 255, 255))
+                timer_text = timer_font.render(
+                    f"{remaining:.1f}s", True, (255, 255, 255))
             screen.blit(timer_text, (self.rect.x, self.rect.top - 30))
 
-
         if self.jump_boost_active:
-            jump_indicator = pygame.Rect(self.rect.x, self.rect.top - 10, self.rect.width, 5)
+            jump_indicator = pygame.Rect(
+                self.rect.x, self.rect.top - 10, self.rect.width, 5)
             pygame.draw.rect(screen, (255, 0, 255), jump_indicator)
             timer_font = pygame.font.Font(None, 18)
             if self.jump_boost_timer < 0:
                 timer_text = timer_font.render("INF", True, (255, 255, 255))
             else:
                 remaining = max(0.0, self.jump_boost_timer / FPS)
-                timer_text = timer_font.render(f"{remaining:.1f}s", True, (255, 255, 255))
+                timer_text = timer_font.render(
+                    f"{remaining:.1f}s", True, (255, 255, 255))
             screen.blit(timer_text, (self.rect.x, self.rect.top - 45))
 
         for projectile in self.projectiles:

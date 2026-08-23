@@ -32,7 +32,10 @@ def _load_with_pillow(path: str) -> Optional[pygame.Surface]:
         return None
 
 
-def load_image(path: str, size: Optional[Tuple[int, int]] = None) -> Optional[pygame.Surface]:
+def load_image(
+    path: str,
+    size: Optional[Tuple[int, int]] = None,
+) -> Optional[pygame.Surface]:
     if not path or not os.path.exists(path):
         return None
 

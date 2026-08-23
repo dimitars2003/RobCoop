@@ -34,7 +34,11 @@ class Enemy:
             images[key] = load_image(path, (ENEMY_WIDTH, ENEMY_HEIGHT))
         Enemy._images = images
 
-    def update(self, platforms: Sequence["Platform"], players: Sequence["Player"]) -> None:  # type: ignore
+    # type: ignore
+    def update(
+            self,
+            platforms: Sequence["Platform"],
+            players: Sequence["Player"]) -> None:
         self.vel_y = min(self.vel_y + GRAVITY, 15)
 
         if abs(self.rect.x - self.start_x) > self.patrol_distance:
@@ -73,6 +77,7 @@ class Enemy:
             if image is not None:
                 screen.blit(image, self.rect.topleft)
 
+
 class JumpingEnemy(Enemy):
     _jump_images = None
 
@@ -95,7 +100,11 @@ class JumpingEnemy(Enemy):
         self.jump_timer = 0
         self.jump_interval = 120
 
-    def update(self, platforms: Sequence["Platform"], players: Sequence["Player"]) -> None:  # type: ignore
+    # type: ignore
+    def update(
+            self,
+            platforms: Sequence["Platform"],
+            players: Sequence["Player"]) -> None:
         self.jump_timer += 1
 
         if self.jump_timer >= self.jump_interval and self.on_ground:
@@ -114,6 +123,7 @@ class JumpingEnemy(Enemy):
             if image is not None:
                 screen.blit(image, self.rect.topleft)
 
+
 class Bullet:
     def __init__(self, x: int, y: int, direction: int) -> None:
         self.rect = pygame.Rect(x, y, 10, 10)
@@ -123,8 +133,8 @@ class Bullet:
 
     def update(
         self,
-        platforms: Sequence["Platform"], #type: ignore
-        players: Optional[Sequence["Player"]] = None, #type: ignore
+        platforms: Sequence["Platform"],  # type: ignore
+        players: Optional[Sequence["Player"]] = None,  # type: ignore
     ) -> None:  # type: ignore
         if not self.active:
             return
@@ -142,6 +152,7 @@ class Bullet:
     def draw(self, screen: pygame.Surface) -> None:
         if self.active:
             pygame.draw.circle(screen, (255, 0, 0), self.rect.center, 5)
+
 
 class ShootingEnemy(Enemy):
     _shoot_images = None
@@ -167,7 +178,11 @@ class ShootingEnemy(Enemy):
             images[key] = load_image(path, (ENEMY_WIDTH, ENEMY_HEIGHT))
         ShootingEnemy._shoot_images = images
 
-    def update(self, platforms: Sequence["Platform"], players: Sequence["Player"]) -> None:  # type: ignore
+    # type: ignore
+    def update(
+            self,
+            platforms: Sequence["Platform"],
+            players: Sequence["Player"]) -> None:
         super().update(platforms, players)
 
         self.shoot_timer += 1

@@ -17,6 +17,7 @@ class TestEnemy(unittest.TestCase):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         pygame.init()
         pygame.display.set_mode((1, 1))
+
         def _dummy_load_image(path, size=None):
             return pygame.Surface(size or (1, 1))
         enemy.load_image = _dummy_load_image

@@ -10,7 +10,9 @@ from config import *
 
 
 class Collectible:
-    def __init__(self, x: int, y: int, color: Optional[tuple[int, int, int]], points: int = 0) -> None:
+    def __init__(self, x: int, y: int,
+                 color: Optional[tuple[int, int, int]],
+                 points: int = 0) -> None:
         self.rect = pygame.Rect(x, y, 40, 40)
         self.color = color
         self.points = points

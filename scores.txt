@@ -163,3 +163,6 @@
 2026-02-08 19:58:09 | Score: 5107 | Time: 9.40s | Coins: 1 | Bonuses: 0
 2026-02-08 20:12:49 | Score: 4991 | Time: 0.94s | Coins: 0 | Bonuses: 0
 2026-02-08 20:34:25 | Score: 4991 | Time: 0.96s | Coins: 0 | Bonuses: 0
+2026-08-23 18:39:08 | Score: 4991 | Time: 0.96s | Coins: 0 | Bonuses: 0
+2026-08-23 18:39:22 | Score: 5472 | Time: 12.87s | Coins: 3 | Bonuses: 0
+2026-08-23 18:39:34 | Score: 5920 | Time: 8.07s | Coins: 5 | Bonuses: 0

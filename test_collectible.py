@@ -19,6 +19,7 @@ class TestCollectible(unittest.TestCase):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         pygame.init()
         pygame.display.set_mode((1, 1))
+
         def _dummy_load_image(path, size=None):
             return pygame.Surface(size or (1, 1))
         collectible.load_image = _dummy_load_image
@@ -57,5 +58,3 @@ class TestCollectible(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-    
